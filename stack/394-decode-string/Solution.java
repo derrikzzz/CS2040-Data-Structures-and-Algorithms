@@ -1,3 +1,6 @@
+// Time: O(n + L * d) — L = decoded length, d = max nesting depth; each ']' copies its
+//       level's text into the level above, so a char is copied once per enclosing level
+// Space: O(L) — the stacks hold prefix strings that together are at most the output length
 import java.util.Stack;
 
 public class Solution {
@@ -10,11 +13,15 @@ public class Solution {
 
         for (char ch : s.toCharArray()) {
             if (ch == '[') {
+                // '[' means pause: save the outer level's work (its count and text so far)
+                // on the stacks and start the inner level with a clean workspace
                 numberStack.push(currNumber);
                 stringStack.push(currString);
                 currNumber = 0;
                 currString = "";
             } else if (ch == ']') {
+                // ']' means resume: finish the inner level by repeating it, then restore
+                // the outer level's text and attach the result to it
                 int num = numberStack.pop();
                 String prevString = stringStack.pop();
                 currString = prevString + currString.repeat(num);
