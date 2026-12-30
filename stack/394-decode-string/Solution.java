@@ -26,6 +26,8 @@ public class Solution {
                 String prevString = stringStack.pop();
                 currString = prevString + currString.repeat(num);
             } else if (Character.isDigit(ch)) {
+                // ch - '0' turns a digit char into its value (digit codes are consecutive: '7' - '0' = 7);
+                // * 10 shifts earlier digits left, so "12" builds as 0 -> 1 -> 12
                 currNumber = currNumber * 10 + (ch - '0');
             } else {
                 currString += ch;
