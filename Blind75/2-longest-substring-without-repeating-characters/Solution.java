@@ -2,25 +2,20 @@ import java.util.HashMap;
 
 public class Solution {
 
-    // Sliding window over [start, end]. Invariant: the window holds no repeated
-    // character. Expand end each step; if the char just added now appears twice,
-    // shrink from the left until the window is valid again. Each index enters and
-    // leaves the window at most once -> O(n).
+    // Sliding window over [start, end] with no repeated characters. charMap stores
+    // each character's last index. On a repeat, jump start past that last index
+    // (max keeps start from moving backwards on stale indices). One pass -> O(n).
     public int lengthOfLongestSubstring(String s) {
-        HashMap<Character, Integer> freqMap = new HashMap<>(); // char -> count in window
+        HashMap<Character, Integer> charMap = new HashMap<>(); //char => index where it last appeared
         int start = 0;
         int maxLength = 0;
 
         for (int end = 0; end < s.length(); end++) {
-            char endChar = s.charAt(end);
-            freqMap.put(endChar, freqMap.getOrDefault(endChar, 0) + 1);
-
-            while (freqMap.get(endChar) > 1) {
-                char startChar = s.charAt(start);
-                freqMap.put(startChar, freqMap.get(startChar) - 1);
-                start++;
+            if (charMap.containsKey(s.charAt(end))) {
+                start = Math.max(start, charMap.get(s.charAt(end)) + 1);
             }
 
+            charMap.put(s.charAt(end), end);
             maxLength = Math.max(maxLength, end - start + 1);
         }
 
